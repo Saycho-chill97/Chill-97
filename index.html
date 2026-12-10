@@ -81,6 +81,20 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
 @keyframes bb{0%{transform:translateY(0);opacity:0}25%{opacity:.95}100%{transform:translateY(-12px);opacity:0}}
 @keyframes st{0%{opacity:0;transform:translateY(2px)}40%{opacity:.75}100%{opacity:0;transform:translateY(-5px)}}
 @keyframes bl{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.nw{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 14px}
+.nc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px 6px 10px;text-align:center}
+.nc svg{width:100%;height:auto;display:block;overflow:visible}
+.nc strong{display:block;font:600 15px/1.25 "Cormorant Garamond",serif;margin-top:2px}
+html[lang=ar] .nc strong{font:700 14px/1.35 Cairo,sans-serif}
+.nc b{display:block;font:600 13px Montserrat,sans-serif;color:var(--accent);margin-top:3px;unicode-bidi:isolate}
+.sm{fill:none;stroke:var(--mute);stroke-width:3;stroke-linecap:round;opacity:0;animation:smk 3.2s ease-in-out infinite}
+.nt{transform-box:fill-box;transform-origin:center;opacity:0;animation:nfall 2.6s ease-in infinite}
+.rp{fill:none;stroke:#fff;stroke-width:1.2;opacity:0;transform-box:fill-box;transform-origin:center;animation:rip 2.6s ease-out infinite}
+.cb{animation:cbob 3s ease-in-out infinite alternate}
+@keyframes smk{0%{opacity:0;transform:translateY(8px)}30%{opacity:.75}100%{opacity:0;transform:translateY(-14px)}}
+@keyframes nfall{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:1}74%{transform:translateY(54px) rotate(200deg);opacity:1}82%,100%{transform:translateY(58px) rotate(230deg);opacity:0}}
+@keyframes rip{0%,70%{opacity:0;transform:scale(.4)}78%{opacity:.9}100%{opacity:0;transform:scale(2.6)}}
+@keyframes cbob{from{transform:translateY(-1.4px)}to{transform:translateY(1.4px)}}
 @keyframes draw{to{stroke-dashoffset:0}}@keyframes fade{to{opacity:1}}
 @keyframes rise{0%{opacity:0;transform:translateY(14px)}40%{opacity:.7}100%{opacity:0;transform:translateY(-14px)}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}.rv{opacity:1;transform:none}}
@@ -124,7 +138,7 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
 </svg></div></div>
 <script>
 var D=[
-["hot","Hot Beverage","مشروبات ساخنة","Turkish Coffee — Single:40;Turkish Coffee — Double:55;French Coffee:60;Hazelnut Coffee:70;Nescafé:80;Nescafé Black:50;Hot Cider:80;Pineapple Cider:90;Herbs:40;Hot Chocolate:95;Hot Oreo:105;Sahlab — Nuts:85;Sahlab — Fruits:100","قهوة تركي سينجل;قهوة تركي دبل;قهوة فرنساوي;قهوة بالبندق;نسكافيه;نسكافيه بلاك;سيدر ساخن;سيدر أناناس;أعشاب;هوت شوكليت;أوريو ساخن;سحلب مكسرات;سحلب فواكه"],
+["new","New Item","جديد","Plain Moghat:90;Nut Mugat:110;Homs al-Sham:50","موغات;موغات مكسرات;حمص الشام"],["hot","Hot Beverage","مشروبات ساخنة","Turkish Coffee — Single:40;Turkish Coffee — Double:55;French Coffee:60;Hazelnut Coffee:70;Nescafé:80;Nescafé Black:50;Hot Cider:80;Pineapple Cider:90;Herbs:40;Hot Chocolate:95;Hot Oreo:105;Sahlab — Nuts:85;Sahlab — Fruits:100","قهوة تركي سينجل;قهوة تركي دبل;قهوة فرنساوي;قهوة بالبندق;نسكافيه;نسكافيه بلاك;سيدر ساخن;سيدر أناناس;أعشاب;هوت شوكليت;أوريو ساخن;سحلب مكسرات;سحلب فواكه"],
 ["italy","Italy Beverage","مشروبات إيطالية","Espresso Single:60;Espresso Double:75;Macchiato:75;Cortado:95;Flat White:95;Affogato:105;Bon Bon:85;Con Panna:90;Latte:105;Cappuccino:105;Spanish Latte:110;Mocha:110;Americano:85","إسبريسو سينجل;إسبريسو دبل;ماكياتو;كورتادو;فلات وايت;أفوجاتو;بون بون;كون بانا;لاتيه;كابتشينو;سبانش لاتيه;موكا;أمريكانو"],
 ["cold","Cold Coffee","قهوة باردة","Ice Latte:110;Ice Caramel Macchiato:125;Ice Mocha:120;Ice Spanish Latte:120;Ice Americano:100","آيس لاتيه;آيس كراميل ماكياتو;آيس موكا;آيس سبانش لاتيه;آيس أمريكانو"],
 ["frappe","Frappé","فرابيه","Frappé Classic (Coffee / Non-Coffee):120 / 115;Caramel:130 / 120;Salted Caramel:135;White Chocolate:120;Chocolate:125;Hazelnut:120;Tiramisu:160","فرابيه كلاسيك (بالقهوة / بدون قهوة);كراميل;سولتد كراميل;وايت شوكليت;شوكليت;بندق;تيراميسو"],
@@ -144,6 +158,31 @@ var D=[
 var m=document.getElementById("menu"),t=document.getElementById("tabs"),lb=document.getElementById("lb"),L="ar";
 try{var sv=localStorage.getItem("c97lang");if(sv==="en"||sv==="ar")L=sv}catch(e){}
 var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.12});
+var IL=[`<svg viewBox="0 0 120 150" role="img" aria-label="Moghat"><ellipse cx="60" cy="128" rx="46" ry="8" fill="#efe0cc" stroke="var(--ink)" stroke-width="1.8"/>
+<path d="M112 78q0 0 0 0M94 76q20-2 20 16q0 16-22 14" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+<path d="M94 76q20-2 20 16q0 16-22 14" fill="none" stroke="#f4e8d8" stroke-width="2" stroke-linecap="round"/>
+<path d="M26 68H94V92Q94 122 60 122Q26 122 26 92Z" fill="#f4e8d8" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M27 88H93" stroke="#8a5a3c" stroke-width="3"/><path d="M29 96H91" stroke="#8a5a3c" stroke-width="1.2"/>
+<ellipse cx="60" cy="68" rx="34" ry="7" fill="#f4e8d8" stroke="var(--ink)" stroke-width="2.2"/>
+<ellipse cx="60" cy="68.5" rx="30" ry="5.2" fill="#d6b588"/><ellipse cx="54" cy="67.5" rx="14" ry="2.2" fill="#e9d2ab" opacity=".8"/>
+<g fill="#8a5a3c"><circle cx="46" cy="69" r="1"/><circle cx="58" cy="71" r="1"/><circle cx="70" cy="68" r="1.1"/><circle cx="76" cy="70.5" r=".9"/><circle cx="52" cy="66.5" r=".9"/><circle cx="64" cy="66.8" r="1"/></g>
+<path class="sm" style="animation-delay:0s" d="M46 58q-7-9 0-18q7-9 0-18"/><path class="sm" style="animation-delay:1s" d="M62 58q-7-9 0-18q7-9 0-18"/><path class="sm" style="animation-delay:2s" d="M78 58q-7-9 0-18q7-9 0-18"/></svg>`,`<svg viewBox="0 0 120 150" role="img" aria-label="Nut Moghat"><ellipse cx="60" cy="128" rx="46" ry="8" fill="#efe0cc" stroke="var(--ink)" stroke-width="1.8"/>
+<path d="M112 78q0 0 0 0M94 76q20-2 20 16q0 16-22 14" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+<path d="M94 76q20-2 20 16q0 16-22 14" fill="none" stroke="#f4e8d8" stroke-width="2" stroke-linecap="round"/>
+<path d="M26 68H94V92Q94 122 60 122Q26 122 26 92Z" fill="#f4e8d8" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M27 88H93" stroke="#8a5a3c" stroke-width="3"/><path d="M29 96H91" stroke="#8a5a3c" stroke-width="1.2"/>
+<ellipse cx="60" cy="68" rx="34" ry="7" fill="#f4e8d8" stroke="var(--ink)" stroke-width="2.2"/>
+<ellipse cx="60" cy="68.5" rx="30" ry="5.2" fill="#d6b588"/><ellipse cx="54" cy="67.5" rx="14" ry="2.2" fill="#e9d2ab" opacity=".8"/><ellipse class="rp" style="animation-delay:0s" cx="52" cy="68.5" rx="4" ry="1.2"/><ellipse class="rp" style="animation-delay:0.65s" cx="63" cy="68.5" rx="4" ry="1.2"/><ellipse class="rp" style="animation-delay:1.3s" cx="71" cy="68.5" rx="4" ry="1.2"/><ellipse class="rp" style="animation-delay:1.95s" cx="57" cy="68.5" rx="4" ry="1.2"/><g><ellipse cx="46" cy="68" rx="3.6" ry="2.2" fill="#c99a5b" stroke="#8a5a3c" stroke-width=".6"/><ellipse cx="55" cy="70" rx="3" ry="2" fill="#8fb35a"/><circle cx="65" cy="68.6" r="2.8" fill="#9a6a44"/><ellipse cx="73" cy="70" rx="3.4" ry="2" fill="#c99a5b" stroke="#8a5a3c" stroke-width=".6"/><ellipse cx="60" cy="66.6" rx="2.6" ry="1.7" fill="#8fb35a"/><circle cx="51" cy="66.4" r="1.4" fill="#e9c98a"/><circle cx="69" cy="66.6" r="1.4" fill="#8fb35a"/></g>
+<path class="sm" style="animation-delay:0s" d="M36 58q-7-9 0-18q7-9 0-18"/><path class="sm" style="animation-delay:1.5s" d="M86 58q-7-9 0-18q7-9 0-18"/><g transform="translate(52 8)"><g class="nt" style="animation-delay:0s"><ellipse rx="4.6" ry="3" fill="#c99a5b" stroke="#8a5a3c" stroke-width=".8"/><path d="M-3 0Q0-1.4 3 0" stroke="#8a5a3c" stroke-width=".6" fill="none"/></g></g><g transform="translate(63 8)"><g class="nt" style="animation-delay:0.65s"><ellipse rx="4" ry="3.2" fill="#8fb35a" stroke="#5f7f33" stroke-width=".8"/><ellipse rx="2" ry="1.4" fill="#b9d27f"/></g></g><g transform="translate(71 8)"><g class="nt" style="animation-delay:1.3s"><circle r="3.8" fill="#9a6a44" stroke="#5e3b22" stroke-width=".8"/><path d="M-2.5-1Q0 1 2.5-1M-2 1.8Q0 .2 2 1.8" stroke="#5e3b22" stroke-width=".7" fill="none"/></g></g><g transform="translate(57 8)"><g class="nt" style="animation-delay:1.95s"><ellipse rx="4.6" ry="3" fill="#c99a5b" stroke="#8a5a3c" stroke-width=".8"/><path d="M-3 0Q0-1.4 3 0" stroke="#8a5a3c" stroke-width=".6" fill="none"/></g></g></svg>`,`<svg viewBox="0 0 120 150" role="img" aria-label="Homs al-Sham"><defs><clipPath id="gc"><path d="M36 42H84L80 128Q79 133 74 133H46Q41 133 40 128Z"/></clipPath></defs>
+<ellipse cx="60" cy="138" rx="38" ry="6" fill="#efe0cc" stroke="var(--ink)" stroke-width="1.6"/>
+<path d="M36 42H84L80 128Q79 133 74 133H46Q41 133 40 128Z" fill="var(--bg)" fill-opacity=".35"/>
+<g clip-path="url(#gc)"><rect x="30" y="66" width="60" height="70" fill="#e7c88a" opacity=".85"/><ellipse cx="60" cy="66" rx="26" ry="3.5" fill="#f3dba6"/><g style="animation-delay:0.0s" class="cb"><circle cx="48" cy="78" r="5.4" fill="#d9a95b" stroke="#a9772d" stroke-width="1"/><circle cx="46.2" cy="76.2" r="1.5" fill="#f1d08e"/><path d="M49.5 80.2q2-1 2.6-3" stroke="#a9772d" stroke-width=".7" fill="none"/></g><g style="animation-delay:0.4s" class="cb"><circle cx="60" cy="76" r="5.4" fill="#d9a95b" stroke="#a9772d" stroke-width="1"/><circle cx="58.2" cy="74.2" r="1.5" fill="#f1d08e"/><path d="M61.5 78.2q2-1 2.6-3" stroke="#a9772d" stroke-width=".7" fill="none"/></g><g style="animation-delay:0.8s" class="cb"><circle cx="72" cy="79" r="5.4" fill="#d9a95b" stroke="#a9772d" stroke-width="1"/><circle cx="70.2" cy="77.2" r="1.5" fill="#f1d08e"/><path d="M73.5 81.2q2-1 2.6-3" stroke="#a9772d" stroke-width=".7" fill="none"/></g><g style="animation-delay:1.2000000000000002s" class="cb"><circle cx="54" cy="88" r="5.4" fill="#d9a95b" stroke="#a9772d" stroke-width="1"/><circle cx="52.2" cy="86.2" r="1.5" fill="#f1d08e"/><path d="M55.5 90.2q2-1 2.6-3" stroke="#a9772d" stroke-width=".7" fill="none"/></g><g style="animation-delay:1.6s" class="cb"><circle cx="67" cy="90" r="5.4" fill="#d9a95b" stroke="#a9772d" stroke-width="1"/><circle cx="65.2" cy="88.2" r="1.5" fill="#f1d08e"/><path d="M68.5 92.2q2-1 2.6-3" stroke="#a9772d" stroke-width=".7" fill="none"/></g><g style="animation-delay:0.0s" class="cb"><circle cx="45" cy="98" r="5.4" fill="#d9a95b" stroke="#a9772d" stroke-width="1"/><circle cx="43.2" cy="96.2" r="1.5" fill="#f1d08e"/><path d="M46.5 100.2q2-1 2.6-3" stroke="#a9772d" stroke-width=".7" fill="none"/></g><g style="animation-delay:0.4s" class="cb"><circle cx="58" cy="100" r="5.4" fill="#d9a95b" stroke="#a9772d" stroke-width="1"/><circle cx="56.2" cy="98.2" r="1.5" fill="#f1d08e"/><path d="M59.5 102.2q2-1 2.6-3" stroke="#a9772d" stroke-width=".7" fill="none"/></g><g style="animation-delay:0.8s" class="cb"><circle cx="72" cy="101" r="5.4" fill="#d9a95b" stroke="#a9772d" stroke-width="1"/><circle cx="70.2" cy="99.2" r="1.5" fill="#f1d08e"/><path d="M73.5 103.2q2-1 2.6-3" stroke="#a9772d" stroke-width=".7" fill="none"/></g><g style="animation-delay:1.2000000000000002s" class="cb"><circle cx="50" cy="110" r="5.4" fill="#d9a95b" stroke="#a9772d" stroke-width="1"/><circle cx="48.2" cy="108.2" r="1.5" fill="#f1d08e"/><path d="M51.5 112.2q2-1 2.6-3" stroke="#a9772d" stroke-width=".7" fill="none"/></g><g style="animation-delay:1.6s" class="cb"><circle cx="63" cy="112" r="5.4" fill="#d9a95b" stroke="#a9772d" stroke-width="1"/><circle cx="61.2" cy="110.2" r="1.5" fill="#f1d08e"/><path d="M64.5 114.2q2-1 2.6-3" stroke="#a9772d" stroke-width=".7" fill="none"/></g><g style="animation-delay:0.0s" class="cb"><circle cx="76" cy="113" r="5.4" fill="#d9a95b" stroke="#a9772d" stroke-width="1"/><circle cx="74.2" cy="111.2" r="1.5" fill="#f1d08e"/><path d="M77.5 115.2q2-1 2.6-3" stroke="#a9772d" stroke-width=".7" fill="none"/></g><g style="animation-delay:0.4s" class="cb"><circle cx="46" cy="122" r="5.4" fill="#d9a95b" stroke="#a9772d" stroke-width="1"/><circle cx="44.2" cy="120.2" r="1.5" fill="#f1d08e"/><path d="M47.5 124.2q2-1 2.6-3" stroke="#a9772d" stroke-width=".7" fill="none"/></g><g style="animation-delay:0.8s" class="cb"><circle cx="58" cy="124" r="5.4" fill="#d9a95b" stroke="#a9772d" stroke-width="1"/><circle cx="56.2" cy="122.2" r="1.5" fill="#f1d08e"/><path d="M59.5 126.2q2-1 2.6-3" stroke="#a9772d" stroke-width=".7" fill="none"/></g><g style="animation-delay:1.2000000000000002s" class="cb"><circle cx="70" cy="126" r="5.4" fill="#d9a95b" stroke="#a9772d" stroke-width="1"/><circle cx="68.2" cy="124.2" r="1.5" fill="#f1d08e"/><path d="M71.5 128.2q2-1 2.6-3" stroke="#a9772d" stroke-width=".7" fill="none"/></g>
+<g fill="none" stroke="#fff" stroke-width="1" opacity=".8"><circle class="bb" cx="52" cy="120" r="1.6"/><circle class="bb" style="animation-delay:.9s" cx="66" cy="118" r="1.3"/><circle class="bb" style="animation-delay:1.7s" cx="60" cy="122" r="1.8"/></g></g>
+<path d="M36 42H84L80 128Q79 133 74 133H46Q41 133 40 128Z" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/>
+<ellipse cx="60" cy="42" rx="24" ry="4.5" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<path d="M42 50L44 112" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+<g transform="translate(0 -8)"><path class="sm" style="animation-delay:0s" d="M48 42q-7-8 0-16q7-8 0-16"/><path class="sm" style="animation-delay:1s" d="M62 42q-7-8 0-16q7-8 0-16"/><path class="sm" style="animation-delay:2s" d="M74 42q-7-8 0-16q7-8 0-16"/></g></svg>`];
+function cards(en,an,ar,n){var o='<div class="nw">';for(var i=0;i<n;i++){var x=en[i],k=x.lastIndexOf(":");o+='<div class="nc rv" style="--i:'+i+'">'+IL[i]+'<strong>'+(ar?an[i]:x.slice(0,k))+'</strong><b>'+x.slice(k+1)+'</b></div>'}return o+'</div>'}
 function render(instant){
   var ar=L==="ar",h="",n="";
   document.documentElement.lang=L;document.documentElement.dir=ar?"rtl":"ltr";
@@ -153,9 +192,11 @@ function render(instant){
   D.forEach(function(s){
     var a=ar?s[2]:s[1],b=ar?s[1]:s[2];
     n+='<a href="#'+s[0]+'" data-id="'+s[0]+'">'+a+'</a>';
-    h+='<section id="'+s[0]+'"><h2 class="rv">'+a+'<small>'+b+'</small></h2>'+(s[0]=="frappe"?'<p class="note">'+(ar?"سعرين: بالقهوة / بدون قهوة":"Two prices: with coffee / without coffee")+'</p>':'')+'<ul>';
-    var en=s[3].split(";"),an=s[4].split(";");
-    en.forEach(function(x,i){var k=x.lastIndexOf(":");h+='<li class="rv" style="--i:'+(i%6)+'"><span>'+(ar?an[i]:x.slice(0,k))+'</span><em></em><b>'+x.slice(k+1)+'</b></li>'});
+    h+='<section id="'+s[0]+'"><h2 class="rv">'+a+'<small>'+b+'</small></h2>'+(s[0]=="frappe"?'<p class="note">'+(ar?"سعرين: بالقهوة / بدون قهوة":"Two prices: with coffee / without coffee")+'</p>':'')+'';
+    var en=s[3].split(";"),an=s[4].split(";"),sk=0;
+    if(s[0]=="new"){sk=Math.min(IL.length,en.length);h+=cards(en,an,ar,sk)}
+    h+='<ul>';
+    en.forEach(function(x,i){if(i<sk)return;var k=x.lastIndexOf(":");h+='<li class="rv" style="--i:'+(i%6)+'"><span>'+(ar?an[i]:x.slice(0,k))+'</span><em></em><b>'+x.slice(k+1)+'</b></li>'});
     h+='</ul></section>';
   });
   m.innerHTML=h;t.innerHTML=n;
